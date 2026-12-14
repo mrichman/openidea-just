@@ -2,3 +2,4 @@
 /dist
 /.tools
 .DS_Store
+*.oiplugin
