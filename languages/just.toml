@@ -1,0 +1,12 @@
+id = "just"
+name = "Just"
+extensions = ["just"]
+filenames = ["justfile", "Justfile", "JUSTFILE", ".justfile", ".Justfile"]
+first-line = "^#!.*\\bjust\\b"
+line-comment = "#"
+indent = { tab-size = 4, insert-spaces = true }
+
+[editing]
+indent-after = [":"]
+pairs = ["'''", "\"\"\"", "```"]
+string-prefixes = ["x", "f"]

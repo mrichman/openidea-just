@@ -1,0 +1,54 @@
+id = "mrichman.just"
+name = "Just"
+version = "0.1.0"
+description = """
+Support for [just](https://github.com/casey/just) justfiles (`justfile`, `.justfile`, `*.just`):
+
+- **Highlighting** of recipes, parameters, dependencies, settings, attributes, strings and `{{interpolations}}`, with recipe bodies highlighted as shell, Python, JavaScript and others depending on their shebang, `[script]` attribute or `set shell`. The Structure view lists recipes, variables, aliases, functions and modules; recipes and comment blocks fold.
+- **Problems while you type**: unknown settings, attributes and functions, undefined variables and recipes, wrong argument counts, duplicate definitions, parameter order, inconsistent recipe indentation, unterminated strings and interpolations, unused parameters and deprecated names. When you save, `just` itself checks the file, including its imports and modules.
+- **Formatting** with `just --dump`, just's own formatter, through Reformat Code, Reformat Selection and format on save.
+- **Completion** of settings after `set`, attributes in `[…]`, recipes in dependencies and aliases, and variables, parameters, functions and constants in expressions and interpolations.
+- **Hover** documentation and **Go to Declaration** for recipes, variables, parameters, functions, imports and modules.
+
+Checking on save and formatting run the `just` command (`brew install just`); the rest works without it.
+"""
+authors = ["Mark Richman"]
+homepage = "https://github.com/mrichman/openidea-just"
+license = "MIT"
+change-notes = "0.1.0: first release: highlighting with embedded shell, structure and folding, problems while typing and from just on save, formatting with just --dump, completion, hover and go to declaration."
+categories = ["languages", "linters"]
+icon = "icon.svg"
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:just"]
+
+[capabilities]
+required = ["project.read", "events"]
+optional = ["process:just"]
+
+[capabilities.reasons]
+"project.read" = "Reads the files a justfile imports, so their recipes and variables are known, and publishes the problems just reports."
+"events" = "Checks a justfile with just when you open or save it."
+"process:just" = "Runs `just --dump`, which reads a justfile without running any recipe, to check it on save and to format it. Without it, highlighting, completion and the checks while you type still work."
+
+[[contributes.languages]]
+path = "languages/just.toml"
+
+[[contributes.providers]]
+kinds = ["completion", "definition", "hover", "diagnostics", "formatting", "injections"]
+languages = ["just"]
+
+[[contributes.commands]]
+id = "check"
+title = "Just: Check Justfile with just"
+category = "Just"
+when = "editorFocus"
+
+[contributes.settings]
+title = "Just"
+schema = "settings.schema.json"
+
+[[contributes.fileIcons]]
+id = "justfile"
+patterns = ["justfile", "Justfile", "JUSTFILE", ".justfile", "*.just"]
+icon = "icon.svg"

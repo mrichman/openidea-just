@@ -1,0 +1,22 @@
+{
+  "properties": {
+    "checkOnSave": {
+      "type": "boolean",
+      "title": "Check with just when a justfile is opened or saved",
+      "description": "Runs `just --dump` on the saved file and shows the error just reports, including problems in imported files and modules. Needs the process:just permission.",
+      "default": true
+    },
+    "shellInjection": {
+      "type": "boolean",
+      "title": "Highlight recipe bodies as their script language",
+      "description": "Highlights recipe bodies as shell script, or as Python, JavaScript, Ruby, Perl or PowerShell when a shebang, [script(…)] attribute or set shell names one.",
+      "default": true
+    },
+    "unusedParameters": {
+      "type": "boolean",
+      "title": "Report unused recipe parameters",
+      "description": "Fades parameters that are neither interpolated, exported with $ nor passed as positional arguments.",
+      "default": true
+    }
+  }
+}
